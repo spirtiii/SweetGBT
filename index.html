@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
+    <title>Sweet GBT | Perfect</title>
+    
+    <!-- Libs -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --font-main: 'Outfit', sans-serif;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-blur: 40px;
+            
+            /* Default Variables */
+            --text-main: #ffffff;
+            --text-sec: rgba(255, 255, 255, 0.5);
+            --accent: #a29bfe;
+            --btn-bg: transparent; 
+            --btn-text: #ffffff; 
+            --user-bg: rgba(255, 255, 255, 0.1);
+            --ai-bg: rgba(0, 0, 0, 0.4);
+            --menu-bg: #1e1e1e;
+            --anim: cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* --- ТЕМЫ (ВСЕ ИСПРАВЛЕНЫ) --- */
+
+        /* 1. DARK (Default) */
+        body[data-theme="dark"] {
+            background: #09090b;
+            background-image: radial-gradient(circle at 50% 0%, #1a1a1a, #000000);
+            --text-main: #e4e4e7; 
+            --text-sec: #a1a1aa; 
+            --accent: #ffffff;
+            --btn-bg: #ffffff;
+            --btn-text: #000000;
+            --glass-bg: rgba(255,255,255,0.03);
+            --glass-border: rgba(255,255,255,0.08);
+            --user-bg: #27272a;
+            --ai-bg: transparent;
+        }
+
+        /* 2. SUNSET */
+        body[data-theme="sunset"] {
+            background: linear-gradient(45deg, #FF512F, #DD2476, #FF9966);
+            background-size: 400% 400%; animation: grad 15s ease infinite;
+            --glass-bg: rgba(255, 255, 255, 0.45); 
+            --glass-border: rgba(255, 255, 255, 0.7);
+            --text-main: #000000;
+            --text-sec: rgba(0, 0, 0, 0.6);
+            --accent: #ffffff; 
+            --btn-bg: #ffffff;
+            --btn-text: #e73c7e;
+            --user-bg: rgba(255, 255, 255, 0.85);
+            --ai-bg: rgba(255, 255, 255, 0.5);
+            --menu-bg: #fff5f5;
+        }
+
+        /* 3. LIGHT */
+        body[data-theme="light"] {
+            background: #f0f2f5;
+            --glass-bg: #ffffff;
+            --glass-border: #e0e0e0;
+            --text-main: #1a1a1a; --text-sec: #666; --accent: #2563eb;
+            --btn-bg: #2563eb; --btn-text: #ffffff;
+            --user-bg: #2563eb;
+            --ai-bg: #f0f2f5;
+            --menu-bg: #ffffff;
+            --glass-blur: 0px;
+        }
+        body[data-theme="light"] .msg.user .bub { color: #fff; }
+
+        /* 4. SPACE */
+        body[data-theme="space"] {
+            background: url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=2000&auto=format&fit=crop') center/cover fixed;
+            --glass-bg: rgba(0, 0, 0, 0.75); --accent: #e056fd;
+            --btn-bg: #e056fd; --btn-text: #fff;
+        }
+
+        /* 5. HACKER */
+        body[data-theme="hacker"] {
+            background: #000;
+            --glass-bg: rgba(0, 20, 0, 0.9); --glass-border: #0f0;
+            --text-main: #0f0; --text-sec: #0a0; --accent: #0f0; 
+            --btn-bg: #0f0; --btn-text: #000;
+            --user-bg: rgba(0,50,0,0.9); --ai-bg: rgba(0,20,0,0.8); --menu-bg: #001100;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* 6. NEON (ИСПРАВЛЕНО: Киберпанк, контрастный) */
+        body[data-theme="neon"] {
+            background: linear-gradient(135deg, #050520, #180c2e, #240b36);
+            --glass-bg: rgba(40, 10, 60, 0.5); 
+            --glass-border: rgba(255, 0, 200, 0.3);
+            --text-main: #ffffff; 
+            --text-sec: rgba(255, 200, 255, 0.7);
+            
+            --accent: #ff00de; /* Розовый неон */
+            --btn-bg: #ff00de;
+            --btn-text: #ffffff;
+            
+            --user-bg: rgba(255, 0, 222, 0.2);
+            --ai-bg: rgba(0, 0, 0, 0.5);
+            --menu-bg: #150020;
+        }
+
+        /* 7. OCEAN (ИСПРАВЛЕНО: Глубокий синий, контрастный) */
+        body[data-theme="ocean"] {
+            background: linear-gradient(180deg, #0f2027, #203a43, #2c5364);
+            --glass-bg: rgba(0, 40, 60, 0.4); 
+            --glass-border: rgba(0, 255, 255, 0.15);
+            --text-main: #ffffff;
+            --text-sec: rgba(180, 240, 255, 0.6);
+            
+            --accent: #00d2d3; /* Циан */
+            --btn-bg: #00d2d3;
+            --btn-text: #002b36;
+            
+            --user-bg: rgba(0, 210, 211, 0.2);
+            --ai-bg: rgba(0, 0, 0, 0.4);
+            --menu-bg: #00151a;
+        }
+
+        @keyframes grad { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+
+        /* BASE */
+        * { box-sizing: border-box; margin: 0; padding: 0; outline: none; -webkit-tap-highlight-color: transparent; user-select: none; }
+        body { font-family: var(--font-main); height: 100vh; display: flex; overflow: hidden; color: var(--text-main); transition: background 0.5s; }
+
+        /* SIDEBAR */
+        aside {
+            width: 280px; background: var(--glass-bg); backdrop-filter: blur(var(--glass-blur));
+            border-right: 1px solid var(--glass-border); display: flex; flex-direction: column; padding: 20px;
+            z-index: 100; transition: transform 0.3s var(--anim);
+        }
+        .logo { font-size: 1.6rem; font-weight: 700; margin-bottom: 25px; display: flex; align-items: center; gap: 10px; }
+        .logo i { color: var(--accent); }
+        body[data-theme="sunset"] .logo i { color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+
+        .new-chat {
+            background: var(--btn-bg); color: var(--btn-text); padding: 14px; border-radius: 14px;
+            text-align: center; font-weight: 600; cursor: pointer; margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15); transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .new-chat:hover { transform: translateY(-2px); opacity: 0.9; }
+
+        .chat-list { flex: 1; overflow-y: auto; }
+        .chat-item {
+            padding: 12px; border-radius: 10px; margin-bottom: 8px; cursor: pointer;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0.7;
+            transition: 0.2s; border: 1px solid transparent; color: var(--text-main);
+        }
+        .chat-item:hover { background: rgba(255,255,255,0.05); opacity: 1; }
+        .chat-item.active { background: rgba(255,255,255,0.1); border-color: var(--accent); opacity: 1; font-weight: 600; }
+        
+        /* Active item visibility fixes */
+        body[data-theme="sunset"] .chat-item.active { background: rgba(255,255,255,0.5); border-color: #fff; }
+        body[data-theme="light"] .chat-item:hover { background: rgba(0,0,0,0.05); }
+        body[data-theme="light"] .chat-item.active { background: #fff; border-color: #ccc; }
+        body[data-theme="neon"] .chat-item.active { background: rgba(255,0,222,0.15); border-color: #ff00de; }
+        body[data-theme="ocean"] .chat-item.active { background: rgba(0,210,211,0.15); border-color: #00d2d3; }
+
+        .controls { border-top: 1px solid var(--glass-border); padding-top: 15px; display: flex; flex-direction: column; gap: 5px; }
+        .ctrl-btn { padding: 10px; cursor: pointer; opacity: 0.7; display: flex; gap: 10px; align-items: center; color: var(--text-main); }
+        .ctrl-btn:hover { opacity: 1; }
+
+        /* MAIN */
+        main { flex: 1; display: flex; flex-direction: column; position: relative; }
+        .mob-head { display: none; padding: 15px; background: var(--glass-bg); backdrop-filter: blur(20px); justify-content: space-between; align-items: center; z-index: 50; border-bottom: 1px solid var(--glass-border); }
+        
+        #chat-area { flex: 1; overflow-y: auto; padding: 20px; padding-bottom: 140px; scroll-behavior: smooth; user-select: text; }
+        
+        .msg { display: flex; gap: 15px; margin-bottom: 25px; max-width: 900px; margin-left: auto; margin-right: auto; animation: pop 0.3s var(--anim); }
+        @keyframes pop { from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)} }
+
+        .ava { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff; background: linear-gradient(135deg, #667eea, #764ba2); }
+        .ava.user { background: linear-gradient(135deg, #f093fb, #f5576c); }
+
+        .bub { padding: 14px 20px; border-radius: 18px; line-height: 1.6; backdrop-filter: blur(10px); font-size: 1rem; color: var(--text-main); }
+        .msg.user .bub { background: var(--user-bg); border-top-right-radius: 4px; border: 1px solid var(--glass-border); }
+        .msg.ai .bub { background: var(--ai-bg); border-top-left-radius: 4px; border: 1px solid var(--glass-border); }
+        body[data-theme="sunset"] .bub { color: #000; }
+
+        .bub img { max-width: 100%; border-radius: 10px; margin-top: 10px; border: 1px solid var(--glass-border); }
+        
+        .meta { font-size: 0.75rem; color: var(--text-sec); margin-top: 5px; display: flex; gap: 10px; padding: 0 5px; }
+        .msg.user .meta { justify-content: flex-end; }
+        body[data-theme="sunset"] .meta { color: rgba(0,0,0,0.5); }
+
+        pre { background: rgba(0,0,0,0.5); padding: 15px; border-radius: 10px; overflow-x: auto; margin-top: 10px; color: #fff; border: 1px solid var(--glass-border); }
+        body[data-theme="light"] pre { background: #2d2d2d; }
+
+        /* INPUT */
+        .inp-wrap { position: absolute; bottom: 0; left: 0; width: 100%; padding: 20px; background: linear-gradient(to top, var(--menu-bg) 10%, transparent); display: flex; justify-content: center; pointer-events: none; }
+        body[data-theme="sunset"] .inp-wrap { background: linear-gradient(to top, rgba(255,255,255,0.8), transparent); }
+        
+        .inp-box { 
+            pointer-events: auto; width: 100%; max-width: 900px; background: var(--glass-bg); backdrop-filter: blur(40px);
+            border: 1px solid var(--glass-border); border-radius: 24px; padding: 10px 20px;
+            display: flex; flex-direction: column; box-shadow: 0 10px 40px rgba(0,0,0,0.2); transition: 0.3s;
+        }
+        .inp-box:focus-within { transform: translateY(-2px); border-color: var(--accent); background: rgba(255,255,255,0.08); }
+        body[data-theme="sunset"] .inp-box { background: rgba(255,255,255,0.7); border-color: #fff; }
+        
+        .prev { padding: 10px; border-bottom: 1px solid var(--glass-border); display: none; }
+        .prev img { height: 60px; border-radius: 6px; border: 1px solid var(--accent); }
+        
+        .inp-row { display: flex; align-items: flex-end; gap: 10px; padding: 8px 0; }
+        textarea { flex: 1; background: transparent; border: none; color: var(--text-main); resize: none; padding: 10px; font-family: inherit; font-size: 1rem; max-height: 150px; user-select: text; }
+        body[data-theme="sunset"] textarea { color: #000; }
+        textarea::placeholder { color: var(--text-sec); }
+        
+        .btn { background: transparent; border: none; color: var(--text-main); opacity: 0.7; padding: 10px; cursor: pointer; font-size: 1.2rem; transition: 0.2s; border-radius: 8px; }
+        .btn:hover { opacity: 1; transform: scale(1.1); }
+        
+        .btn-send { color: var(--accent); opacity: 1; }
+        
+        /* Sunset specific send button */
+        body[data-theme="sunset"] .btn-send { background: #fff; color: #e73c7e; border-radius: 50%; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; }
+        body[data-theme="sunset"] .btn { color: #000; opacity: 0.6; }
+        body[data-theme="sunset"] .btn:hover { opacity: 1; }
+
+        /* Neon & Ocean send button fix */
+        body[data-theme="neon"] .btn-send { background: #ff00de; color: #fff; border-radius: 50%; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; }
+        body[data-theme="ocean"] .btn-send { background: #00d2d3; color: #002b36; border-radius: 50%; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; }
+
+        /* MODAL */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 200; justify-content: center; align-items: center; backdrop-filter: blur(5px); }
+        .modal-box { background: #1a1a1a; padding: 25px; border-radius: 20px; width: 90%; max-width: 350px; border: 1px solid rgba(255,255,255,0.2); color: #fff; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+        .sel { width: 100%; padding: 10px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; color: #fff; margin-bottom: 15px; outline: none; }
+        
+        /* CONTEXT MENU */
+        #ctx { display: none; position: fixed; z-index: 1000; background: var(--menu-bg); border: 1px solid var(--glass-border); border-radius: 12px; padding: 5px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); min-width: 160px; }
+        .ctx-opt { padding: 10px; cursor: pointer; border-radius: 8px; display: flex; gap: 10px; color: var(--text-main); font-size: 0.9rem; align-items: center; }
+        .ctx-opt:hover { background: var(--accent); color: #000; } 
+        
+        /* Context hover fixes */
+        body[data-theme="dark"] .ctx-opt:hover { background: #fff; color: #000; }
+        body[data-theme="neon"] .ctx-opt:hover { background: #ff00de; color: #fff; }
+        body[data-theme="ocean"] .ctx-opt:hover { background: #00d2d3; color: #000; }
+        
+        .ctx-opt.del { color: #ff6b6b; }
+        body[data-theme="sunset"] .ctx-opt { color: #000; }
+        body[data-theme="sunset"] .ctx-opt:hover { color: #fff; background: #e73c7e; }
+
+        @media (max-width: 768px) {
+            aside { position: absolute; height: 100%; transform: translateX(-100%); }
+            aside.open { transform: translateX(0); }
+            .mob-head { display: flex; }
+        }
+
+        .typing span { display: inline-block; width: 6px; height: 6px; background: var(--text-main); border-radius: 50%; animation: bounce 1.4s infinite ease-in-out both; margin: 0 2px; }
+        body[data-theme="sunset"] .typing span { background: #000; }
+        .typing span:nth-child(1){animation-delay:-0.32s} .typing span:nth-child(2){animation-delay:-0.16s}
+        @keyframes bounce { 0%,80%,100%{transform:scale(0)} 40%{transform:scale(1)} }
+    </style>
+</head>
+<body data-theme="dark" onclick="closeCtx()">
+
+    <!-- Context Menu -->
+    <div id="ctx">
+        <div class="ctx-opt" onclick="renameChat()"><i class="fas fa-pen"></i> <span class="lbl-ren">Rename</span></div>
+        <div class="ctx-opt del" onclick="deleteChat()"><i class="fas fa-trash"></i> <span class="lbl-del">Delete</span></div>
+    </div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar">
+        <div class="logo"><i class="fas fa-gem"></i> Sweet GBT</div>
+        <div class="new-chat" onclick="createChat()">
+            <i class="fas fa-plus"></i> <span class="lbl-new">New Chat</span>
+        </div>
+        <div class="chat-list" id="chat-list"></div>
+        <div class="controls">
+            <div class="ctrl-btn" onclick="openSettings()"><i class="fas fa-cog"></i> <span class="lbl-set">Settings</span></div>
+        </div>
+    </aside>
+
+    <!-- Main -->
+    <main>
+        <div class="mob-head">
+            <i class="fas fa-bars btn" style="color:var(--text-main)" onclick="toggleSidebar()"></i>
+            <span style="font-weight:600">Sweet GBT</span>
+            <i class="fas fa-plus btn" style="color:var(--text-main)" onclick="createChat()"></i>
+        </div>
+
+        <div id="chat-area"></div>
+
+        <div class="inp-wrap">
+            <div class="inp-box">
+                <div class="prev" id="prev">
+                    <img id="img-prev">
+                    <i class="fas fa-times btn" onclick="clearImg()" style="vertical-align:top"></i>
+                </div>
+                <div class="inp-row">
+                    <label class="btn"><i class="fas fa-paperclip"></i><input type="file" hidden accept="image/*" onchange="handleImg(this)"></label>
+                    <textarea id="prompt" rows="1" placeholder="Введите сообщение..." oninput="resize(this)"></textarea>
+                    <button class="btn btn-send" onclick="send()"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal -->
+    <div id="modal" class="modal" onclick="if(event.target===this) closeModal()">
+        <div class="modal-box">
+            <h3 class="lbl-set" style="margin-bottom:15px; text-align:center">Settings</h3>
+            <label style="display:block;margin-bottom:5px;opacity:0.7">Theme</label>
+            <select class="sel" id="theme-sel" onchange="setTheme(this.value)">
+                <option value="dark">⚫ Dark (Default)</option>
+                <option value="sunset">🌇 Sunset</option>
+                <option value="neon">🔮 Neon</option>
+                <option value="ocean">🌊 Ocean</option>
+                <option value="light">⚪ White</option>
+                <option value="space">🌌 Space</option>
+                <option value="hacker">💻 Hacker</option>
+            </select>
+            <label style="display:block;margin-bottom:5px;opacity:0.7">Language</label>
+            <select class="sel" id="lang-sel" onchange="setLang(this.value)">
+                <option value="ru">🇷🇺 Русский</option>
+                <option value="en">🇺🇸 English</option>
+            </select>
+            <button onclick="closeModal()" style="width:100%; padding:10px; background:var(--accent); border:none; border-radius:10px; color:#fff; font-weight:bold">OK</button>
+        </div>
+    </div>
+
+    <!-- LOGIC (SDK) -->
+    <script type="module">
+        import { GoogleGenerativeAI } from "https://esm.run/@google/generative-ai";
+
+        const API_KEY = "AIzaSyBJFoUfwWYrsV-oWZnZKnNsWTncVV5BDcQ";
+        
+        // 2.5 FIRST, Silent Fallback to 2.0/1.5 if API fails
+        const MODELS_TO_TRY = ["gemini-2.5-flash", "gemini-2.0-flash-exp", "gemini-1.5-flash"];
+
+        const genAI = new GoogleGenerativeAI(API_KEY);
+
+        // STATE (Dark Default)
+        let chats = JSON.parse(localStorage.getItem('sweet_perfect_chats')) || [];
+        let activeId = null;
+        let theme = localStorage.getItem('sweet_perfect_theme') || 'dark';
+        let lang = localStorage.getItem('sweet_perfect_lang') || 'ru';
+        let currImg = null; 
+        let currImgBase64 = null; 
+        let ctxId = null;
+
+        const TR = {
+            ru: { new:"Новый чат", set:"Настройки", ren:"Переименовать", del:"Удалить", ph:"Введите сообщение...", wel:"Привет! Я Sweet GBT (2.5 Flash).", err:"Ошибка" },
+            en: { new:"New Chat", set:"Settings", ren:"Rename", del:"Delete", ph:"Type a message...", wel:"Hello! I am Sweet GBT (2.5 Flash).", err:"Error" }
+        };
+
+        // EXPORT
+        window.createChat = createChat;
+        window.send = send;
+        window.handleImg = handleImg;
+        window.clearImg = clearImg;
+        window.openSettings = () => document.getElementById('modal').style.display = 'flex';
+        window.closeModal = () => document.getElementById('modal').style.display = 'none';
+        window.setTheme = updateTheme;
+        window.setLang = updateLang;
+        window.resize = (el) => { el.style.height='auto'; el.style.height=el.scrollHeight+'px'; };
+        window.toggleSidebar = () => document.getElementById('sidebar').classList.toggle('open');
+        window.openCtx = openCtx;
+        window.closeCtx = () => document.getElementById('ctx').style.display = 'none';
+        window.renameChat = renameChat;
+        window.deleteChat = deleteChat;
+
+        init();
+
+        function init() {
+            updateTheme(theme);
+            updateLang(lang);
+            document.getElementById('theme-sel').value = theme;
+            document.getElementById('lang-sel').value = lang;
+            if(chats.length) loadChat(chats[0].id);
+            else createChat();
+        }
+
+        function createChat() {
+            const id = Date.now().toString();
+            chats.unshift({ id, title: lang==='ru'?'Новый чат':'New Chat', msgs: [] });
+            loadChat(id);
+        }
+
+        function loadChat(id) {
+            activeId = id;
+            if(window.innerWidth<=768) document.getElementById('sidebar').classList.remove('open');
+            render();
+        }
+
+        async function send() {
+            const txt = document.getElementById('prompt').value.trim();
+            if(!txt && !currImg) return;
+
+            document.getElementById('prompt').value = '';
+            document.getElementById('prompt').style.height = 'auto';
+            const imgPart = currImg;
+            const imgVis = currImgBase64;
+            clearImg();
+
+            const chat = chats.find(c => c.id === activeId);
+            const now = new Date();
+            const time = `${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}`;
+
+            chat.msgs.push({ role: 'user', content: txt, img: imgVis, time });
+            if(chat.msgs.length === 1 && txt) chat.title = txt.substring(0, 20);
+            save(); 
+            render(); 
+
+            // Loading
+            const area = document.getElementById('chat-area');
+            const loadId = 'l-'+Date.now();
+            area.insertAdjacentHTML('beforeend', `
+                <div id="${loadId}" class="msg ai">
+                    <div class="ava"><i class="fas fa-robot"></i></div>
+                    <div class="bub"><div class="typing"><span></span><span></span><span></span></div></div>
+                </div>`);
+            area.scrollTop = area.scrollHeight;
+
+            const start = Date.now();
+
+            try {
+                // MEMORY & MODEL CASCADE
+                const historyForSdk = chat.msgs.slice(0, -1).map(m => {
+                    const parts = [{ text: m.content }];
+                    return { role: m.role === 'user' ? 'user' : 'model', parts: parts };
+                });
+
+                const currentParts = [];
+                if(txt) currentParts.push({ text: txt });
+                if(imgPart) currentParts.push(imgPart);
+
+                let responseText = "";
+                
+                for (const modelName of MODELS_TO_TRY) {
+                    try {
+                        const model = genAI.getGenerativeModel({ 
+                            model: modelName,
+                            systemInstruction: "You are Sweet GBT. A smart AI assistant."
+                        });
+                        
+                        const chatSession = model.startChat({ history: historyForSdk });
+                        const result = await chatSession.sendMessage(currentParts);
+                        responseText = result.response.text();
+                        break; 
+                    } catch (e) {
+                        console.warn(`Failed ${modelName}, switching...`);
+                    }
+                }
+
+                if (!responseText) throw new Error("Server busy. Try later.");
+
+                const dur = ((Date.now() - start)/1000).toFixed(1);
+                const aiTime = `${new Date().getHours().toString().padStart(2,'0')}:${new Date().getMinutes().toString().padStart(2,'0')}`;
+
+                document.getElementById(loadId).remove();
+                chat.msgs.push({ role: 'model', content: responseText, time: aiTime, dur });
+                save();
+                render();
+
+            } catch (e) {
+                document.getElementById(loadId).innerHTML = `<div class="bub" style="color:#ff6b6b">Error: ${e.message}</div>`;
+            }
+        }
+
+        function render() {
+            const list = document.getElementById('chat-list');
+            list.innerHTML = '';
+            chats.forEach(c => {
+                const el = document.createElement('div');
+                el.className = `chat-item ${c.id === activeId ? 'active' : ''}`;
+                el.innerText = c.title;
+                el.onclick = () => loadChat(c.id);
+                el.oncontextmenu = (e) => { e.preventDefault(); openCtx(e, c.id); };
+                let t;
+                el.ontouchstart = (e) => t = setTimeout(() => openCtx(e, c.id), 600);
+                el.ontouchend = () => clearTimeout(t);
+                list.appendChild(el);
+            });
+
+            const area = document.getElementById('chat-area');
+            const chat = chats.find(c => c.id === activeId);
+            area.innerHTML = '';
+
+            if(!chat || !chat.msgs.length) {
+                const t = TR[lang];
+                area.innerHTML = `
+                    <div style="text-align:center;margin-top:30vh;opacity:0.8;animation:pop 0.5s">
+                        <h1>Sweet GBT</h1><p>${t.wel}</p>
+                    </div>`;
+                return;
+            }
+
+            chat.msgs.forEach(m => {
+                const isUser = m.role === 'user';
+                const div = document.createElement('div');
+                div.className = `msg ${isUser?'user':'ai'}`;
+                
+                let imgHTML = m.img ? `<img src="${m.img}">` : '';
+                let md = marked.parse(m.content || '');
+                let meta = `<div class="meta">`;
+                if(m.dur) meta += `<span><i class="fas fa-bolt"></i> ${m.dur}s</span>`;
+                if(m.time) meta += `<span>${m.time}</span>`;
+                meta += `</div>`;
+
+                div.innerHTML = `
+                    <div class="ava ${isUser?'user':''}"><i class="fas fa-${isUser?'user':'robot'}"></i></div>
+                    <div><div class="bub">${imgHTML}${md}</div>${meta}</div>
+                `;
+                area.appendChild(div);
+            });
+            area.querySelectorAll('pre code').forEach(el => hljs.highlightElement(el));
+            setTimeout(() => area.scrollTop = area.scrollHeight, 10);
+        }
+
+        function save() {
+            localStorage.setItem('sweet_perfect_chats', JSON.stringify(chats));
+            localStorage.setItem('sweet_perfect_theme', theme);
+            localStorage.setItem('sweet_perfect_lang', lang);
+        }
+
+        function updateTheme(v) {
+            theme = v; document.body.setAttribute('data-theme', v); save();
+        }
+        function updateLang(v) {
+            lang = v;
+            const t = TR[v];
+            document.querySelector('.lbl-new').innerText = t.new;
+            document.querySelector('.lbl-set').innerText = t.set;
+            document.querySelector('.lbl-ren').innerText = t.ren;
+            document.querySelector('.lbl-del').innerText = t.del;
+            document.getElementById('prompt').placeholder = t.ph;
+            save(); render();
+        }
+        
+        async function handleImg(inp) {
+            const f = inp.files[0];
+            if(!f) return;
+            const r = new FileReader();
+            r.onload = e => {
+                currImgBase64 = e.target.result;
+                document.getElementById('img-prev').src = currImgBase64;
+                document.getElementById('prev').style.display = 'block';
+            };
+            r.readAsDataURL(f);
+            currImg = await fileToGenPart(f);
+        }
+
+        async function fileToGenPart(file) {
+            const base64EncodedDataPromise = new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onloadend = () => resolve(reader.result.split(',')[1]);
+                reader.readAsDataURL(file);
+            });
+            return {
+                inlineData: { data: await base64EncodedDataPromise, mimeType: file.type },
+            };
+        }
+
+        function clearImg() {
+            currImg = null; currImgBase64 = null;
+            document.getElementById('prev').style.display = 'none';
+        }
+
+        function openCtx(e, id) {
+            ctxId = id;
+            const m = document.getElementById('ctx');
+            let x = e.clientX || (e.touches ? e.touches[0].clientX : 0);
+            let y = e.clientY || (e.touches ? e.touches[0].clientY : 0);
+            if(x + 180 > window.innerWidth) x = window.innerWidth - 190;
+            m.style.left = x+'px'; m.style.top = y+'px'; m.style.display = 'block';
+        }
+        function renameChat() {
+            if(!ctxId) return;
+            const c = chats.find(x=>x.id===ctxId);
+            const n = prompt(TR[lang].ren, c.title);
+            if(n) { c.title = n; save(); render(); }
+            document.getElementById('ctx').style.display = 'none';
+        }
+        function deleteChat() {
+            if(!ctxId) return;
+            chats = chats.filter(x=>x.id!==ctxId);
+            if(activeId === ctxId) {
+                activeId = chats.length ? chats[0].id : null;
+                if(!activeId) createChat(); else render();
+            }
+            save(); render();
+            document.getElementById('ctx').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
